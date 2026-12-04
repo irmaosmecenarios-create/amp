@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ateliê Moda Praia</title>
+<meta name="description" content="Ateliê Moda Praia - moda praia feita à mão em São Miguel do Gostoso - RN">
+<meta property="og:title" content="Ateliê Moda Praia">
+<meta property="og:description" content="Moda praia feita à mão. Fale com a gente no WhatsApp.">
+<meta property="og:image" content="logo.png">
+<meta name="theme-color" content="#F7F0E2">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<script>
+/* ============================================================
+   LINKS DA LOJA - para adicionar, trocar ou tirar um botão,
+   mude só esta lista. Botão com link vazio ("") não aparece.
+   tipo: whatsapp, instagram, site, mapa, contato ou link
+   ============================================================ */
+const LINKS = [
+  { tipo: "whatsapp",  texto: "WhatsApp",       link: "https://wa.me/558494065619?text=Ol%C3%A1!%20Vim%20pelo%20cart%C3%A3o%20do%20Ateli%C3%AA%20Moda%20Praia", destaque: true },
+  { tipo: "instagram", texto: "Instagram",      link: "https://instagram.com/_ateliemodapraia_" },
+  { tipo: "site",      texto: "Nosso site",     link: "" },
+  { tipo: "mapa",      texto: "Como chegar",    link: "https://www.google.com/maps/search/?api=1&query=Rua%20dos%20Guaj%C3%A1s%2C%20S%C3%A3o%20Miguel%20do%20Gostoso%20-%20RN" },
+  { tipo: "contato",   texto: "Salvar contato", link: "contato.vcf" },
+];
+</script>
+<style>
+  :root { --navy:#0E1170; --petroleo:#0098B0; --creme:#F7F0E2; --areia:#EFE4CF; }
+  * { box-sizing:border-box; margin:0; }
+  html, body { min-height:100%; }
+  body {
+    min-height:100vh; color:var(--navy); overflow-x:hidden;
+    font-family:'Cormorant Garamond', Georgia, serif;
+    background: radial-gradient(120% 70% at 50% 0%, #FBF6EC 0%, var(--creme) 55%, var(--areia) 100%);
+    display:flex; flex-direction:column; align-items:center;
+    padding:60px 22px 230px; position:relative;
+  }
+  /* brilho de sol passando devagar */
+  body::before {
+    content:""; position:fixed; inset:-20%; pointer-events:none;
+    background: radial-gradient(35% 25% at 50% 50%, rgba(255,255,255,.55), transparent 70%);
+    animation: sol 14s ease-in-out infinite alternate;
+  }
+  @keyframes sol { from { transform:translate(-25%,-20%); } to { transform:translate(25%,5%); } }
+
+  .logo-wrap { width:min(230px, 62vw); position:relative; }
+  .logo { width:100%; height:auto; display:block;
+    clip-path: inset(0 100% 0 0); animation: escreve 1.8s cubic-bezier(.65,.05,.36,1) .2s forwards; }
+  @keyframes escreve { to { clip-path: inset(0 0 0 0); } }
+
+  .entra { opacity:0; transform:translateY(14px); animation: sobe .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes sobe { to { opacity:1; transform:none; } }
+
+  h1 { font-family:'Cinzel', serif; font-weight:500; font-size:19px; letter-spacing:.3em; margin-top:16px; text-align:center; animation-delay:1.5s; }
+  .sub { font-style:italic; color:var(--petroleo); font-size:20px; margin-top:4px; animation-delay:1.7s; }
+  .local { font-size:15px; letter-spacing:.1em; margin-top:6px; opacity:0; animation-delay:1.85s; }
+  .local.entra { animation-name: sobe75; }
+  @keyframes sobe75 { to { opacity:.75; transform:none; } }
+
+  nav { width:100%; max-width:420px; display:flex; flex-direction:column; gap:14px; margin-top:36px; position:relative; z-index:1; }
+  a.btn {
+    position:relative; overflow:hidden;
+    display:flex; align-items:center; gap:14px; text-decoration:none;
+    padding:15px 20px; border-radius:40px; font-size:20px; font-weight:600;
+    border:1.5px solid var(--navy); color:var(--navy); background:rgba(255,255,255,.35);
+    backdrop-filter: blur(2px);
+    transition: color .35s, transform .15s, box-shadow .35s;
+  }
+  /* agua subindo por tras do botao no toque/hover */
+  a.btn::before {
+    content:""; position:absolute; left:-10%; right:-10%; top:100%; height:220%;
+    background: var(--navy); border-radius:45%;
+    transition: top .55s cubic-bezier(.3,.8,.3,1); z-index:-1;
+  }
+  a.btn:hover::before, a.btn:focus-visible::before { top:-60%; }
+  a.btn:hover, a.btn:focus-visible { color:var(--creme); box-shadow:0 10px 24px -12px rgba(14,17,112,.55); }
+  a.btn:active { transform:scale(.97); }
+  a.btn.destaque { color:var(--creme); background:var(--navy); }
+  a.btn.destaque::before { background:var(--petroleo); }
+  /* reflexo passando no botao principal */
+  a.btn.destaque::after {
+    content:""; position:absolute; top:0; bottom:0; width:40%; left:-60%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent);
+    animation: reflexo 3.6s ease-in-out 3s infinite;
+  }
+  @keyframes reflexo { 0% { left:-60%; } 35%,100% { left:130%; } }
+  a.btn svg { width:24px; height:24px; flex:none; }
+  a.btn span { flex:1; text-align:center; margin-right:38px; }
+
+  footer { margin-top:34px; font-size:15px; opacity:0; letter-spacing:.08em; position:relative; z-index:1; }
+  footer.entra { animation-name: sobe75; }
+
+  /* ondas animadas no rodape */
+  .mar { position:fixed; left:0; bottom:0; width:100%; height:200px; pointer-events:none; }
+  .mar svg { position:absolute; left:0; bottom:0; width:200%; height:100%; }
+  .o1 { animation: corre 16s linear infinite; }
+  .o2 { animation: corre 11s linear infinite reverse; bottom:-12px !important; }
+  .o3 { animation: corre 22s linear infinite; bottom:-26px !important; }
+  @keyframes corre { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  .mar { animation: respira 6s ease-in-out infinite alternate; }
+  @keyframes respira { from { transform:translateY(6px); } to { transform:translateY(-6px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+    .logo { clip-path:none; } .entra { opacity:1; transform:none; } .local, footer { opacity:.75; }
+  }
+</style>
+</head>
+<body>
+  <div class="logo-wrap"><img class="logo" src="logo.png" alt="amp"></div>
+  <h1 class="entra">ATELIÊ MODA PRAIA</h1>
+  <p class="sub entra">moda praia feita à mão</p>
+  <p class="local entra">São Miguel do Gostoso · RN</p>
+
+  <nav id="links"></nav>
+
+  <footer class="entra" id="rodape">@_ateliemodapraia_</footer>
+
+  <div class="mar" aria-hidden="true">
+    <svg class="o3" viewBox="0 0 800 200" preserveAspectRatio="none"><path d="M0 120 C100 90 200 150 300 120 S500 90 600 120 S700 150 800 120" fill="none" stroke="#0E1170" stroke-opacity=".25" stroke-width="2"/></svg>
+    <svg class="o1" viewBox="0 0 800 200" preserveAspectRatio="none"><path d="M0 110 C100 70 200 150 300 110 S500 70 600 110 S700 150 800 110" fill="none" stroke="#0E1170" stroke-width="4"/></svg>
+    <svg class="o2" viewBox="0 0 800 200" preserveAspectRatio="none"><path d="M0 125 C100 95 200 160 300 125 S500 95 600 125 S700 160 800 125" fill="none" stroke="#0098B0" stroke-width="3"/></svg>
+  </div>
+
+<script>
+const ICONES = {
+  whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8a4.5 4.5 0 0 1-2.7-2.7l.8-1-1-2z"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>',
+  site: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>',
+  mapa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  contato: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M19 8v6M16 11h6"/></svg>',
+  link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+};
+const nav = document.getElementById('links');
+let atraso = 2.0;
+LINKS.filter(l => l.link).forEach(l => {
+  const a = document.createElement('a');
+  a.className = 'btn entra' + (l.destaque ? ' destaque' : '');
+  a.href = l.link;
+  if (l.tipo === 'contato') a.download = 'Atelie Moda Praia.vcf';
+  else { a.target = '_blank'; a.rel = 'noopener'; }
+  a.style.animationDelay = atraso.toFixed(2) + 's';
+  atraso += 0.12;
+  a.innerHTML = (ICONES[l.tipo] || ICONES.link) + '<span>' + l.texto + '</span>';
+  nav.appendChild(a);
+});
+document.getElementById('rodape').style.animationDelay = (atraso + 0.1).toFixed(2) + 's';
+</script>
+</body>
+</html>
